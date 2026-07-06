@@ -105,6 +105,20 @@ General Syntax to add path to your Kubernetes manifest:
 kuberef <YOUR_FILE>.yaml --namespace <YOUR_NAMESPACE>
 ```
 
+### Summary-Only Mode
+
+Use the `--quiet` (or `-q`) flag to hide the verbose per-file structural verification tables while keeping the final aggregate **AUDIT SUMMARY** completely visible. This is useful when running Kuberef in CI/CD pipelines or whenever you only need the overall results.
+
+```bash
+# Scan a directory with summary-only output
+kuberef ./test-manifests/ --quiet
+```
+
+```bash
+# Short flag syntax example
+kuberef ./test-manifests/ -q
+```
+
 **Example Output**: 
 
 ![Audit](https://raw.githubusercontent.com/hudazaan/kuberef/main/docs/images/audit-kuberef.png)
